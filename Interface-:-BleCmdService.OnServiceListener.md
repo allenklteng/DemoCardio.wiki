@@ -4,11 +4,15 @@ This callback contains all events from BLE module in SDK.
 
 ## Methods
 
-### void chartNumberConfig(int channelNumber, int vref, int[] adcGain)
+### void chartNumberConfig(int i, int i1, int[] ints)
 
-### void pedometerData(int cnt, ArrayList<BlePedometerData> pedometerDatas)
+Return the basic information about the remote device after connection is established.
 
-### void bleConnectionLost(String errorMsg)
+**Parameters**
+
+### void pedometerData(ArrayList<BlePedometerData> arrayList)
+
+### void bleConnectionLost(String s)
 
 ### void bleReadyToGetData()
 
@@ -18,8 +22,8 @@ This callback contains all events from BLE module in SDK.
 
 ### void bleTransmitTimeout()
 
-### void bleAckError(String errorMsg)
+### void bleAckError(String s)
 
-### void ackReceived(byte [] bDatas)
+### void ackReceived(byte [] bytes)
 
-### void ackBleWatchSyncTime(boolean result)
+### void ackBleWatchSyncTime(boolean b)
