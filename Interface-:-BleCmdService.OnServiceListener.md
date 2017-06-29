@@ -4,22 +4,22 @@ This callback contains all events from BLE module in SDK.
 
 ## Methods
 
-###void chartNumberConfig(int channelNumber, int vref, int[] adcGain)
+### void chartNumberConfig(int channelNumber, int vref, int[] adcGain)
 
-###void pedometerData(int cnt, ArrayList<BlePedometerData> pedometerDatas)
+### void pedometerData(int cnt, ArrayList<BlePedometerData> pedometerDatas)
 
-###void bleConnectionLost(String errorMsg)
+### void bleConnectionLost(String errorMsg)
 
-###void bleReadyToGetData()
+### void bleReadyToGetData()
 
-###void bleGattState()
+### void bleGattState()
 
-###void bleOtaAck()
+### void bleOtaAck()
 
-###void bleTransmitTimeout()
+### void bleTransmitTimeout()
 
-###void bleAckError(String errorMsg)
+### void bleAckError(String errorMsg)
 
-###void ackReceived(byte [] bDatas)
+### void ackReceived(byte [] bDatas)
 
-###void ackBleWatchSyncTime(boolean result)
+### void ackBleWatchSyncTime(boolean result)
