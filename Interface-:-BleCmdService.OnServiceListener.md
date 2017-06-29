@@ -9,21 +9,63 @@ This callback contains all events from BLE module in SDK.
 Return the basic information about the remote device after connection is established.
 
 **Parameters**
+* i
+
+  Channel counts of the remote device.
+* i1
+
+  Reference voltage of the remote device in mV.
+* ints
+
+  Integer array of ADC gain settings of the remote device.
 
 ### void pedometerData(ArrayList<BlePedometerData> arrayList)
 
+Returns the pedometer data from the remote device.
+
+**Parameter**
+* arrayList
+
+  Array list of BlePedometerData object, which contains all the information of pedometer.
+
 ### void bleConnectionLost(String s)
+
+It is received if BLE connection is lost unexpectedly.
+
+**Parameter**
+* s
+
+  Error message causes the bleConnectionLost event.
 
 ### void bleReadyToGetData()
 
+It is received if BLE connection is established successfully.
+
 ### void bleGattState()
+
+It is received if BLE connection is disconnected from GATT server.
 
 ### void bleOtaAck()
 
+It is received after the OTA command is send and processed by the remote device successfully.
+
 ### void bleTransmitTimeout()
+
+It is received if there is no data received in 2 seconds during the measurement.
 
 ### void bleAckError(String s)
 
+It is received if unexpected value is returned from the remote device.
+
 ### void ackReceived(byte [] bytes)
 
+It is received when any data received from the remote device if it is not in measurement mode.
+
 ### void ackBleWatchSyncTime(boolean b)
+
+It is received if the date and time synchronizing process if finished.
+
+**Parameter**
+* b
+
+  _true_ if the process is success, or _false_.
