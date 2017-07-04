@@ -48,6 +48,8 @@ This interface function is called when bleReadyToGetData event is received from 
 
 Create a VitalSignsBle that acts as a bridge between APP and SDK.
 
+Be notice, the **GlobalData.mBleIntDataQueue** is used as an argument of **mBleService.Initialize**. It means that the **GlobalData.mBleIntDataQueue** is registered as a data queue to receiving the data received from BLE, and the DSP or other process can get the data from this queue. Remember, the **GlobalData.mBleIntDataQueue** is a BlockingQueue, which means once the data is "poll out", and it will not existed in the queue any more.
+
 **Parameters**
 * context
 
