@@ -465,4 +465,4 @@ Data point count of the ECG and PPG waveform in the window.
 
 ### int Version
 
-DSP version.
+DSP version code.
