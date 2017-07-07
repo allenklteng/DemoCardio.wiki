@@ -93,3 +93,41 @@ Check the measured blood pressure is stable or not.
     {
       StableCnt = 0;
     }
+
+### int Execute(float [] fEcgRaw, float [] fPpgRaw)
+
+Execute the DSP to calculate bio-signal.
+
+**Parameters**
+* fEcgRaw
+
+  ECG raw code array
+
+* fPpgRaw
+
+  PPG raw code array
+
+**Example**
+
+    nSize = queueData.size();
+    if(nSize >= 2)
+    {
+      Executing = true;
+
+      fEcgDatas = null;
+      fEcgDatas = new float[nSize / 2];
+      fPpgDatas = null;
+      fPpgDatas = new float[nSize / 2];
+      nIdx = 0;
+      while(nIdx < (nSize / 2))
+      {
+        fEcgDatas[nIdx] = queueData.poll();
+        fPpgDatas[nIdx] = queueData.poll() * (-1);
+        nIdx ++;
+      }
+
+      DSP.Execute(fEcgDatas, fPpgDatas);
+      Log.d(LOG_TAG, "Run " + Integer.toString(fEcgDatas.length) + " ECG and " + Integer.toString(fPpgDatas.length) + " PPG");
+
+      Executing = false;
+    }
