@@ -310,10 +310,7 @@ It is important for DSP to calculate blood pressure.
                     Constant.MEAS_POSITION_SIT    ///< [AT-PM] : Position during measurement ; 10/25/2016
                     );
 
-### void SetUserInfo(float fMeasAge, boolean bMale, float fHeight, float fWeight, boolean bDiabetes,
-                     boolean bHypertension, boolean bPeripheralVascularDisease, boolean bStroke,
-                     boolean bArrhythmia, boolean bHeartFailure, boolean bChronicKidneyDisease,
-                     boolean bHighCholesterol, boolean bSmokes, boolean bDrink)
+### void SetUserInfo(float fMeasAge, boolean bMale, float fHeight, float fWeight, boolean bDiabetes, boolean bHypertension, boolean bPeripheralVascularDisease, boolean bStroke, boolean bArrhythmia, boolean bHeartFailure, boolean bChronicKidneyDisease, boolean bHighCholesterol, boolean bSmokes, boolean bDrink)
 
 Set the basic user information for the DSP to predict blood pressure.
 
