@@ -155,6 +155,7 @@ Get current accumulative time in DSP from start measurement.
 Returns the cumulative time unit in ms.
 
 **Example**
+
     /// [AT-PM] : Update the view ; 10/25/2016
     fEndTime = DSP.GetEndTime();
     fStartTime = fEndTime > UPDATE_VIEW_WINDOW ? fEndTime - UPDATE_VIEW_WINDOW : fEndTime;
