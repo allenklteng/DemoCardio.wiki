@@ -27,11 +27,32 @@ Returns the pedometer data from the remote device.
 * i
 
   All data count in the BLE device.
-  This value has to be larger or equal to the size of _arrayList_ due to SDK might not be able to fetch all data from BLE device in a short time.
+  This value has to be larger or equal to the size of _arrayList_ due to SDK might not be able to fetch all data from the remote device in a short time
+  The procedure to fetch pedometer data from the remote device might be interrupted by the start measurement command.
 
 * arrayList
 
   Array list of BlePedometerData object, which contains all the information of pedometer.
+
+### void sleepData(int i, int i1, ArrayList<BleSleepData> arrayList)
+
+Returns the sleep monitor data from the remote device.
+
+**Parameters**
+* i
+
+  Total data count in the remote device.
+  This value has to be larger or equal to the size of _arrayList_ due to the SDK might not be able to fetch all data from the remote device in a short time.
+  The procedure to fetch pedometer data from the remote device might be interrupted by the start measurement command.
+
+* i1
+
+  Total day count of the sleep data includes.
+  This value includes today.
+
+* arrayList
+
+  Array list of BleSleepData object, which contains all the information of sleep monitor.
 
 ### void bleConnectionLost(String s)
 
