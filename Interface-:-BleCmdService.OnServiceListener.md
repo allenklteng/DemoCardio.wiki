@@ -95,3 +95,58 @@ It is received if the date and time synchronizing process if finished.
 * b
 
   _true_ if the process is success, or _false_.
+
+### void ackTimeGet(int i, int i1, int i2)
+
+It is used to return the current time information of the remote device.
+
+**Parameter**
+* i
+
+  Hour of the day from the remote device in 24-hour format.
+
+* i1
+
+  Minute from the remote device.
+
+* i2
+
+  Second from the remote device.
+
+### void ackTimeCali(boolean b)
+
+It is used to return the status of time calibration on the remote device.
+
+**Parameter**
+* b
+
+  _true_ if the time calibration is executed successfully, or _false_.
+
+### void ackSwitchGet(BleSwitchData bleSwitchData)
+
+It is used to return the BleSwitchData from the remote device.
+It is useless in cardio relative products.
+
+**Parameter**
+* bleSwitchData
+
+  BleSwitchData object, which contains all information of switch.
+
+### void ackSwitchCnt(int i)
+
+It is used to return the available switch data count from the remote device.
+It is useless in cardio relative products.
+
+**Parameter**
+* i
+
+  Available switch data count from the remote device.
+
+### void ackAlertGet(BleAlertData bleAlertData)
+
+It is used to return the BleAlertData from the remote device.
+
+**Parameter**
+* bleAlertData
+
+  BleAlertData object, which contains all information of alert.
