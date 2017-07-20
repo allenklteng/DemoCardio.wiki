@@ -158,3 +158,82 @@ In this function, following things have been done,
         }
       });
     }
+
+### float getEndTime()
+
+Get the total measurement time in DSP in ms.
+
+**Return Value**
+Return the total measurement time in ms.
+
+**Example**
+
+    /// [AT-PM] : Get total record time ; 07/20/2017
+    float fEndTime = dsp.getEndTime();
+
+### int updateView(float start, float end)
+
+Ask DSP to prepare all data, such as heart rate, blood pressure, and waveform, within the window, started from _start_ and ended at _end_.
+
+**Parameters**
+* start
+
+  Start time of the window, unit in ms.
+
+* end
+
+  End time of the window, unit in ms.
+
+**Return Value**
+Return the total data count of the ECG/PPG waveform.
+
+**Example**
+
+    /// [AT-PM] : Update view ; 07/20/2017
+    int cnt = dsp.updateView(fStartTime, fStartTime + UPDATE_WINDOW);
+
+### float [] getEcg(int idx)
+
+Get the data point of the ECG waveform with a specified index.
+
+**Parameters**
+* idx
+
+  Data index of the ECG waveform.
+
+**Return Value**
+Array of the ECG waveform.
+The first element of the array is the time of the data point, unit in ms, and the second one is the ADC code.
+
+**Example**
+
+    int idx = 0;
+    while(idx < cnt)
+    {
+      arrayEcg.add(dsp.getEcg(idx));
+      arrayPpg.add(dsp.getPpg(idx));
+      idx ++;
+    }
+
+### float [] getPpg(int idx)
+
+Get the data point of the PPG waveform with a specified index.
+
+**Parameters**
+* idx
+
+  Data index of the PPG waveform.
+
+**Return Value**
+Array of the PPG waveform.
+The first element of the array is the time of the data point, unit in ms, and the second one is the ADC code.
+
+**Example**
+
+    int idx = 0;
+    while(idx < cnt)
+    {
+      arrayEcg.add(dsp.getEcg(idx));
+      arrayPpg.add(dsp.getPpg(idx));
+      idx ++;
+    }
