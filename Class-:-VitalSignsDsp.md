@@ -164,6 +164,7 @@ In this function, following things have been done,
 Get the total measurement time in DSP in ms.
 
 **Return Value**
+
 Return the total measurement time in ms.
 
 **Example**
@@ -185,6 +186,7 @@ Ask DSP to prepare all data, such as heart rate, blood pressure, and waveform, w
   End time of the window, unit in ms.
 
 **Return Value**
+
 Return the total data count of the ECG/PPG waveform.
 
 **Example**
@@ -202,6 +204,7 @@ Get the data point of the ECG waveform with a specified index.
   Data index of the ECG waveform.
 
 **Return Value**
+
 Array of the ECG waveform.
 The first element of the array is the time of the data point, unit in ms, and the second one is the ADC code.
 
@@ -225,6 +228,7 @@ Get the data point of the PPG waveform with a specified index.
   Data index of the PPG waveform.
 
 **Return Value**
+
 Array of the PPG waveform.
 The first element of the array is the time of the data point, unit in ms, and the second one is the ADC code.
 
