@@ -19,11 +19,16 @@ Return the basic information about the remote device after connection is establi
 
   Integer array of ADC gain settings of the remote device.
 
-### void pedometerData(ArrayList<BlePedometerData> arrayList)
+### void pedometerData(int i, ArrayList<BlePedometerData> arrayList)
 
 Returns the pedometer data from the remote device.
 
 **Parameter**
+* i
+
+  All data count in the BLE device.
+  This value has to be larger or equal to the size of _arrayList_ due to SDK might not be able to fetch all data from BLE device in a short time.
+
 * arrayList
 
   Array list of BlePedometerData object, which contains all the information of pedometer.
