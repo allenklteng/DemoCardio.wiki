@@ -172,9 +172,9 @@ Return the total measurement time in ms.
     /// [AT-PM] : Get total record time ; 07/20/2017
     float fEndTime = dsp.getEndTime();
 
-### int updateView(float start, float end)
+### int updateView(float start, float end, CODE_TYPE type)
 
-Ask DSP to prepare all data, such as heart rate, blood pressure, and waveform, within the window, started from _start_ and ended at _end_.
+Ask DSP to prepare all data, such as heart rate, blood pressure, and waveform specified by _type_, within the window, started from _start_ and ended at _end_.
 
 **Parameters**
 * start
@@ -185,6 +185,22 @@ Ask DSP to prepare all data, such as heart rate, blood pressure, and waveform, w
 
   End time of the window, unit in ms.
 
+* type
+
+  Type of the waveform to be output. There are three options can be selected.
+
+  * CODE_TYPE.RAW
+
+    It outputs the waveform without and filter, but it is not the raw code from VitalSigns Watch. The raw code from VitalSigns Watch is sampled by 500Hz, and the "raw" waveform output is down sampled to 250Hz.
+
+  * CODE_TYPE.STANDARD
+
+    It outputs the waveform with a standard filter settings, which removes the DC drift and keeps most ECG and PPG characteristics.
+
+  * CODE_TYPE.POWERFUL
+
+    It outputs the waveform with a powerful filter settings for PTT detection. As the consequence, most ECG and PPG characteristics are removed except necessary for PTT detection, such as R-wave in ECG and peak of PPG.
+
 **Return Value**
 
 Return the total data count of the ECG/PPG waveform.
@@ -192,7 +208,7 @@ Return the total data count of the ECG/PPG waveform.
 **Example**
 
     /// [AT-PM] : Update view ; 07/20/2017
-    int cnt = dsp.updateView(fStartTime, fStartTime + UPDATE_WINDOW);
+    int cnt = dsp.updateView(fStartTime, fStartTime + UPDATE_WINDOW, CODE_TYPE.STANDARD);
 
 ### float [] getEcg(int idx)
 
